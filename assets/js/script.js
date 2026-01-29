@@ -157,3 +157,35 @@ for (let i = 0; i < navigationLinks.length; i++) {
 
   });
 }
+// theme functionality
+const themeBtn = document.querySelector("[data-theme-btn]");
+const themeBtnIcon = themeBtn.querySelector("ion-icon");
+
+const toggleTheme = function () {
+  const isLight = document.body.getAttribute("data-theme") === "light";
+  
+  if (isLight) {
+    document.body.removeAttribute("data-theme");
+    themeBtnIcon.setAttribute("name", "moon");
+    localStorage.setItem("theme", "dark");
+  } else {
+    document.body.setAttribute("data-theme", "light");
+    themeBtnIcon.setAttribute("name", "sunny");
+    localStorage.setItem("theme", "light");
+  }
+}
+
+themeBtn.addEventListener("click", toggleTheme);
+
+// check preference on load
+const savedTheme = localStorage.getItem("theme");
+const systemThemeIsLight = window.matchMedia("(prefers-color-scheme: light)").matches;
+
+if (savedTheme === "light" || (!savedTheme && systemThemeIsLight)) {
+  document.body.setAttribute("data-theme", "light");
+  themeBtnIcon.setAttribute("name", "sunny");
+} else {
+  document.body.removeAttribute("data-theme");
+  themeBtnIcon.setAttribute("name", "moon");
+}
+
